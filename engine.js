@@ -3,7 +3,7 @@
 const CAT=typeof module!=="undefined"&&module.exports?require("./data/catalog.js"):g.ToneCatalog;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),rnd=(x,d=3)=>Number(x.toFixed(d));
 const camera=id=>CAT.cameras.find(x=>x.id===id),profile=id=>CAT.color_profiles.find(x=>x.id===id);
-const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/đ/g,"d").replace(/α/g,"a").replace(/[^a-z0-9]+/g,"");
 function searchCameras(q,brand){const v=norm(q);return CAT.cameras.filter(c=>(!brand||brand==="all"||c.brand===brand)&&(!v||[c.brand+" "+c.model,c.model,c.brand,...c.aliases].some(s=>norm(s).includes(v))));}
 function rgbHex(r,g,b){return "#"+[r,g,b].map(x=>Math.round(clamp(x,0,255)).toString(16).padStart(2,"0")).join("");}
 function lum(r,g,b){return (r*.2126+g*.7152+b*.0722)/255;}
@@ -28,7 +28,7 @@ function extractPalette(bins,total,k=5){
 }
 function suggestProfile(a){
   if(a.saturation<.045)return "mono";
-  const scores=CAT.color_profiles.filter(p=>p.id!=="mono").map(p=>{
+  const scores=CAT.color_profiles.filter(p=>p.id!=="mono"&&p.auto_detect!==false).map(p=>{
     const t=p.target;return [p.id,2.0*(a.mean-t.brightness)**2+1.6*(a.saturation-t.saturation)**2+.9*(a.contrast-t.contrast)**2+1.2*(a.warmth-t.warmth)**2];
   }).sort((a,b)=>a[1]-b[1]);
   if(a.saturation>.58)return "vivid";
@@ -65,27 +65,69 @@ function valueValid(meta,v){if(!meta)return false;if(meta.type==="enum")return m
 function validateSettings(c,settings){
   if(!c||!settings||typeof settings!=="object")return false;
   if(!Object.entries(settings).every(([k,v])=>valueValid(c.settings[k],v)))return false;
+  if(!settings.wb||!("exposure" in settings))return false;
   if(c.color_system==="film_simulation"){
-    if(!settings.film||settings.d_range_priority!=="Off"||!settings.wb||!settings.dr)return false;
+    if(!settings.film||settings.d_range_priority!=="Off"||!settings.dr)return false;
     if(settings.grain_strength==="Off"&&"grain_size"in settings)return false;
     if(settings.film==="ACROS"&&"color"in settings)return false;
   }
   if(c.color_system==="creative_style"){
-    if(!settings.style||settings.pp!=="Off"||settings.effect!=="Off"||!settings.wb)return false;
+    if(!settings.style||(c.settings.pp&&settings.pp!=="Off")||(c.settings.effect&&settings.effect!=="Off"))return false;
     if((settings.style==="Black & White"||settings.style==="Sepia")&&"saturation"in settings)return false;
   }
+  if(c.color_system==="creative_look"){
+    if(!settings.look||settings.pp!=="Off"||"style"in settings)return false;
+    if((settings.look==="BW"||settings.look==="SE")&&"saturation"in settings)return false;
+  }
   if(c.color_system==="picture_style"){
-    if(!settings.style||!settings.wb||!settings.htp||!settings.alo)return false;
-    if(settings.htp==="D+"&&settings.alo!=="Disable")return false;
+    if(!settings.style||(c.settings.htp&&!settings.htp)||(c.settings.alo&&!settings.alo))return false;
+    if((settings.htp==="D+"||settings.htp==="Enable")&&settings.alo!=="Disable")return false;
     if(settings.style==="Monochrome"&&("saturation"in settings||"color_tone"in settings))return false;
     if(settings.style!=="Monochrome"&&("filter_effect"in settings||"toning_effect"in settings))return false;
   }
+  if(c.color_system==="picture_control"){
+    if(!settings.control||!settings.ad_lighting||!("quick_sharp"in settings))return false;
+    if(settings.control==="Monochrome"&&("saturation"in settings||"hue"in settings))return false;
+  }
   return true;
+}
+function cameraNotes(c,s,lens){
+  const notes=[];
+  if(c.color_system==="film_simulation"){
+    if(s.dr!=="DR100")notes.push(s.dr+" cần ISO từ "+(c.dr_min_iso?.[s.dr]||(s.dr==="DR200"?320:640))+". D Range Priority Off để không ghi đè Tone Curve.");
+    notes.push("Chỉnh Film Simulation, Tone Curve H/S và Grain. Bỏ qua Color khi ACROS; Grain Size chỉ có ý nghĩa khi Grain bật.");
+    if(c.id==="fuji-xt50"||c.id==="fuji-xm5")notes.push("Nếu dùng núm Film Simulation, đặt FS1/FS2/FS3 và gán mô phỏng trong menu Film Simulation Dial Setting.");
+  }else if(c.color_system==="creative_style"){
+    notes.push(c.model+" dùng Creative Style, không phải Creative Look."+(c.settings.pp?" Picture Profile Off.":"")+(c.settings.effect?" Picture Effect Off.":"")+" Không có Grain JPEG độc lập; thêm hạt ở hậu kỳ nếu cần.");
+  }else if(c.color_system==="creative_look"){
+    notes.push(c.model+" dùng Creative Look: Highlight/Shadows tăng giá trị sẽ sáng hơn; Sharpness và Fade là thang 0–9. Picture Profile Off. Grain nếu cần làm hậu kỳ.");
+  }else if(c.color_system==="picture_style"){
+    notes.push("Picture Style dùng Contrast, Saturation và Color tone. Color tone điều chỉnh sắc da, không phải WB toàn cục.");
+    if(c.id==="canon-g7xii"||c.id==="canon-g7xiii")notes.push("PowerShot G7 X Mark II/III dùng Picture Style, không phải My Colors của G7 X đời đầu.");
+    if(s.htp==="D+"||s.htp==="Enable")notes.push("Highlight Tone Priority "+s.htp+": dùng ISO từ "+(c.htp_iso||400)+"; Auto Lighting Optimizer Disable.");
+  }else if(c.color_system==="picture_control"){
+    notes.push("Nikon dùng Set Picture Control. Quick sharp thay đổi nhóm sắc nét; không chỉnh thêm Sharpening/Mid-range Sharpening/Clarity riêng sau khi chọn. Active D-Lighting theo công thức.");
+  }
+  if(lens&&lens!=="Chưa chọn")notes.push("Ống kính: "+lens+". Màu ảnh còn phụ thuộc quang học, ánh sáng và filter; công thức không bù lens chính xác.");
+  return notes;
+}
+function presetRecipe(id,preferred,lens){
+  const c=camera(id),p=profile(preferred);
+  if(!c||!p)throw Error("Hãy chọn đúng máy và phong cách.");
+  const seed=CAT.recipes.find(r=>r.camera_id===id&&r.profile_id===p.id);
+  if(!seed||!validateSettings(c,seed.settings))throw Error("Chưa có công thức phù hợp với máy này.");
+  const s={...seed.settings};
+  const notes=["Công thức mẫu độc lập, không dùng ảnh tham chiếu. Chụp RAW+JPEG nếu có; bắt đầu bằng ảnh thử trong điều kiện phù hợp.",p.shooting_tip||p.summary,...cameraNotes(c,s,lens)];
+  return {schema_version:1,recipe_id:seed.id,camera_id:id,profile_id:p.id,method:"curated-preset-v1",lens:lens||null,settings:s,notes,confidence_label:"Công thức gốc khởi điểm; chưa kiểm nghiệm trên máy thật",sources:c.sources};
+}
+function searchProfiles(q,category){
+  const v=norm(q);
+  return CAT.color_profiles.filter(p=>(!category||category==="all"||p.category===category)&&(!v||norm([p.name,p.summary,p.category,...p.tags].join(" ")).includes(v)));
 }
 function recipe(a,id,preferred,lens){
   if(!validAnalysis(a))throw Error("Ảnh mẫu chưa được phân tích.");
   const c=camera(id);if(!c)throw Error("Máy ảnh chưa được hỗ trợ.");
-  const p=profile(preferred)||profile(a.profile_id);const seed=CAT.recipes.find(r=>r.camera_id===id&&r.profile_id===p.id);
+  const p=profile(preferred)||profile(a.profile_id);const seed=CAT.recipes.find(r=>r.camera_id===id&&r.profile_id===p.id);if(!seed)throw Error("Chưa có công thức cho model và tone này.");
   let s={...seed.settings};
   const add=(key,delta)=>{if(key in s){const m=c.settings[key];s[key]=clamp(Math.round(s[key]+delta),m.min,m.max);}};
   // Conservative bounded corrections, not reverse-engineering real camera processing.
@@ -102,11 +144,12 @@ function recipe(a,id,preferred,lens){
     }
   }
   if(Math.abs(vc)>.19){
-    add("contrast",vc>0?1:-1);add("highlight",vc>0?1:-1);add("shadow",vc>0?1:-1);
+    add("contrast",vc>0?1:-1);add("highlight",vc>0?1:-1);add("shadow",vc>0?1:-1);add("look_highlight",vc>0?1:-1);add("look_shadow",vc>0?-1:1);
   }
   if(a.highlights>.20&&p.id!=="vivid"){
     if(c.color_system==="film_simulation"){s.dr="DR200";s.highlight=Math.min(-1,s.highlight);}
-    if(c.color_system==="picture_style"&&p.id==="airy"){s.htp="D+";s.alo="Disable";}
+    if(c.color_system==="picture_style"&&p.id==="airy"&&c.settings.htp){s.htp=c.settings.htp.values.includes("D+")?"D+":"Enable";s.alo="Disable";}
+    if(c.color_system==="creative_look"){s.look_highlight=Math.min(-1,s.look_highlight);}
   }
   if(s.dr==="DR200"&&a.highlights>.32&&a.contrast>.65)s.dr="DR400";
   if(!validateSettings(c,s))throw Error("Công thức không hợp lệ theo dữ liệu máy.");
@@ -115,48 +158,44 @@ function recipe(a,id,preferred,lens){
     a.mean<.38?"Ảnh mẫu thiên tối. Chỉ giảm phơi sáng nhẹ; đừng làm mất chi tiết quan trọng.":a.mean>.64?"Ảnh mẫu thiên sáng. Tăng bù sáng nhẹ nếu cảnh thực tế cần; giữ chi tiết vùng trắng.":"Ảnh mẫu có độ sáng trung bình. Bù sáng bằng mắt ở ảnh thử.",
     a.white_balance_evidence==="palette-only"?"Màu vật thể có thể chi phối bảng màu; cân bằng trắng chưa thể suy ra chính xác. Dùng WB Auto và hiệu chỉnh nhẹ.":"WB Shift dựa vào màu quan sát ở các pixel ít bão hòa, không phải nhiệt độ ánh sáng đã đo."
   ];
-  if(c.color_system==="film_simulation"){
-    if(s.dr!=="DR100")notes.push(s.dr+" cần ISO từ "+(s.dr==="DR200"?"320":"640")+". D Range Priority Off để không ghi đè Tone Curve.");
-    notes.push("Mở Film Simulation, rồi Tone Curve H/S và Grain. Bỏ qua Color nếu dùng ACROS; Grain Size chỉ có ý nghĩa khi Grain bật.");
-  }else if(c.color_system==="creative_style")notes.push("ZV-E10 đời đầu dùng Creative Style; đặt Picture Profile/Picture Effect Off. Máy không có Film Simulation hay Grain JPEG độc lập. Grain nếu cần làm hậu kỳ.");
-  else{
-    notes.push("G7 X Mark II dùng Picture Style, không phải My Colors của đời G7 X đầu. Color tone điều chỉnh sắc da, không phải WB toàn cục.");
-    if(s.htp==="D+")notes.push("Highlight Tone Priority D+: đặt ISO từ 400 để bảo thủ; Auto Lighting Optimizer Disable.");
-  }
-  if(lens&&lens!=="Chưa chọn")notes.push("Ống kính: "+lens+". Màu ảnh còn phụ thuộc quang học, ánh sáng và filter; công thức không bù lens chính xác.");
+  notes.push(...cameraNotes(c,s,lens));
+  if(p.auto_detect===false&&p.shooting_tip)notes.push(p.shooting_tip);
   return {schema_version:1,recipe_id:seed.id,camera_id:id,profile_id:p.id,method:"bounded-heuristic-v1",lens:lens||null,settings:s,notes,confidence_label:"Điểm khởi đầu, chưa hiệu chuẩn theo máy/lens",sources:c.sources};
 }
 function rankCameras(a,preferred,kind="all"){
   if(!validAnalysis(a))return[];
   const p=profile(preferred)||profile(a.profile_id);
-  const isFilm=["warm-film","classic","mono","moody"].includes(p.id);
+  const isFilm=["warm-film","classic","mono","moody","forest-matte","sunset"].includes(p.id);
   const rows=CAT.cameras.map(c=>{
     let score=0,reasons=[c.strength];
     if(c.color_system==="film_simulation"){score+=isFilm?5:3;reasons.push("Có thể chỉnh highlight/shadow và mô phỏng film trong JPEG.");}
-    if(c.color_system==="creative_style"){score+=isFilm?1:3;reasons.push("Phù hợp nếu muốn hệ lens E và màu JPEG điều chỉnh ở mức tổng quát.");}
-    if(c.color_system==="picture_style"){score+=isFilm?1:3;reasons.push("Picture Style và chỉnh WB kết hợp lens zoom liền thân.");}
+    if(c.color_system==="creative_style"){score+=isFilm?1:3;reasons.push("Màu JPEG điều chỉnh bằng Creative Style.");}
+    if(c.color_system==="creative_look"){score+=isFilm?4:4;reasons.push("Creative Look có Fade, vùng sáng/tối và màu sắc riêng.");}
+    if(c.color_system==="picture_style"){score+=isFilm?1:3;reasons.push("Picture Style và điều chỉnh WB ngay trên máy.");}
+    if(c.color_system==="picture_control"){score+=isFilm?2:3;reasons.push("Picture Control điều chỉnh tương phản, độ sáng và màu.");}
     if(kind!=="all"&&kind===c.type){score+=8;reasons.push("Đúng kiểu thân máy bạn ưu tiên.");}
-    else if(kind!=="all")score-=2;
-    if(c.id==="fuji-xs10"&&a.mean<.42){score+=1;reasons.push("IBIS hỗ trợ chụp cảnh tĩnh cầm tay khi thiếu sáng.");}
-    if(c.id==="fuji-xt30ii"&&a.mean>=.42){score+=.5;reasons.push("Thân nhỏ, phù hợp mang đi chụp thường xuyên.");}
-    return {camera_id:c.id,reasons,lens:c.recommend_lens,score};
+    if(c.features.some(x=>x==="IBIS")&&a.mean<.42){score+=1;reasons.push("IBIS hữu ích khi chụp cảnh tĩnh cầm tay trong ánh sáng yếu.");}
+    if(c.id==="fuji-xt30ii"&&a.mean>=.42)score+=.5;
+    return {camera_id:c.id,reasons,lens:c.recommend_lens,score,brand:c.brand,type:c.type};
   }).sort((x,y)=>y.score-x.score||x.camera_id.localeCompare(y.camera_id));
-  // When possible present genuinely distinct choices rather than two identical Fuji color systems.
-  const result=rows.slice(0,3);
-  if(kind==="compact"&&result[0].camera_id!=="canon-g7xii")throw Error("Compact ranking invalid");
-  return result.map(({score,...x})=>x);
+  let available=kind==="all"?rows:rows.filter(x=>x.type===kind);
+  if(!available.length)available=rows;
+  const result=[];const used=new Set();
+  for(const x of available){if(result.length===3)break;if(!used.has(x.brand)){result.push(x);used.add(x.brand);}}
+  for(const x of available){if(result.length===3)break;if(!result.some(y=>y.camera_id===x.camera_id))result.push(x);}
+  return result.map(({score,brand,type,...x})=>x);
 }
-const format=(key,v)=>{
+const format=(key,v,c)=>{
   if(key==="wb_ab")return v===0?"0":(v>0?"A":"B")+Math.abs(v);
   if(key==="wb_gm")return v===0?"0":(v>0?"M":"G")+Math.abs(v);
   if(key==="exposure")return v===0?"0 EV":(v>0?"+":"−")+(Math.abs(v)===.3?"1/3":"2/3")+" EV";
   if(key==="kelvin")return v+" K";
-  if(key==="sharp_strength")return String(v);
+  if(["sharp_strength","fade","sharpness_range"].includes(key)||(c?.color_system==="creative_look"&&["sharpness","clarity"].includes(key)))return String(v);
   if(typeof v==="number")return (v>0?"+":"")+v;
   if(v==="Default")return "Giữ mặc định";
   return String(v);
 };
-function recipeText(r){const c=camera(r.camera_id),p=profile(r.profile_id);return "ToneSnap · "+c.brand+" "+c.model+" · "+p.name+"\n"+Object.entries(r.settings).map(([k,v])=>c.settings[k].label+": "+format(k,v)).join("\n")+"\n\n"+r.confidence_label+"\n"+r.notes.join("\n");}
+function recipeText(r){const c=camera(r.camera_id),p=profile(r.profile_id);return "ToneSnap · "+c.brand+" "+c.model+" · "+p.name+"\n"+Object.entries(r.settings).map(([k,v])=>c.settings[k].label+": "+format(k,v,c)).join("\n")+"\n\n"+r.confidence_label+"\n"+r.notes.join("\n");}
 function demoPixels(id,w=96,h=72){
   const P=profile(id)||profile("warm-film"),a=new Uint8ClampedArray(w*h*4);
   const colors=P.palette.map(hex=>hex.slice(1).match(/../g).map(n=>parseInt(n,16)));
@@ -172,6 +211,6 @@ function demoPixels(id,w=96,h=72){
     const factor=id==="moody"?.76:1;a[i]=clamp(color[0]*factor+noise,0,255);a[i+1]=clamp(color[1]*factor+noise,0,255);a[i+2]=clamp(color[2]*factor+noise,0,255);a[i+3]=255;
   }return a;
 }
-const api={CAT,camera,profile,norm,searchCameras,analyzePixels,validAnalysis,suggestProfile,valueValid,validateSettings,recipe,rankCameras,format,recipeText,demoPixels};
+const api={CAT,camera,profile,norm,searchCameras,analyzePixels,validAnalysis,suggestProfile,valueValid,validateSettings,recipe,presetRecipe,searchProfiles,rankCameras,format,recipeText,demoPixels};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else g.ToneEngine=api;
 })(typeof window!=="undefined"?window:globalThis);

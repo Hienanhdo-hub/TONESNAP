@@ -29,7 +29,7 @@ const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className
 const STORAGE="tonesnap.anonymous_sessions.v1",MAX_HISTORY=12;
 let state={schema_version:1,camera_id:"fuji-xs10",owner:true,lens:"Chưa chọn",body:"all",profile:"auto",storeThumb:true,history:[],active_id:null};
 let working=null,rawThumb=null,selectedBrand="all",recipe=null,imageURL=null,job=0,toastTimer=0;
-const tabs=["studio","history","catalog"];
+const tabs=["studio","presets","history","catalog"];
 function notify(msg){$("toast").textContent=msg;$("toast").classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").classList.remove("show"),3000);}
 function id(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():Date.now()+"-"+Math.random().toString(36).slice(2);}
 const safeThumb=v=>typeof v==="string"&&v.length<=150000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v);
@@ -54,7 +54,7 @@ function saveActive(){
   }
   persist();
 }
-function navigate(t){if(!tabs.includes(t))t="studio";tabs.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll("[data-tab]").forEach(b=>{if(b.dataset.tab===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});if(t==="history")renderHistory();if(t==="catalog")renderCatalog();window.scrollTo({top:0,behavior:"instant"});}
+function navigate(t){if(!tabs.includes(t))t="studio";tabs.forEach(x=>$(x).hidden=x!==t);document.querySelectorAll("[data-tab]").forEach(b=>{if(b.dataset.tab===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});if(t==="history")renderHistory();if(t==="catalog")renderCatalog();if(t==="presets")renderPresetLibrary();window.scrollTo({top:0,behavior:"instant"});}
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{let t=b.dataset.tab;location.hash==="#"+t?navigate(t):location.hash=t;});window.addEventListener("hashchange",()=>navigate(location.hash.slice(1)));
 function renderOwner(){
   $("hasCamera").setAttribute("aria-pressed",String(state.owner));$("noCamera").setAttribute("aria-pressed",String(!state.owner));$("ownedControls").hidden=!state.owner;$("unownedControls").hidden=state.owner;$("bodyType").value=state.body;
@@ -64,7 +64,7 @@ function renderOwner(){
 function renderChoices(){
   const list=$("cameraChoices");list.replaceChildren();
   const cameras=E.searchCameras($("cameraSearch").value,selectedBrand);
-  if(!cameras.length)list.append(el("div","empty-search","Chưa hỗ trợ model này. Thử X-S10, X-T30 II, ZV-E10 hoặc G7 X Mark II."));
+  if(!cameras.length)list.append(el("div","empty-search","Chưa hỗ trợ model này. Tìm theo model hoặc từ khóa; thử X-S10, X100VI, α6400, G7 X Mark III, R50 hoặc Z fc."));
   for(const c of cameras){
     const b=el("button","camera-choice"),left=el("span");b.dataset.camera=c.id;b.setAttribute("aria-pressed",String(state.camera_id===c.id));
     left.append(el("b","",c.brand+" "+c.model),el("small","",c.kind+" · "+c.color_label));b.append(left);
@@ -73,7 +73,7 @@ function renderChoices(){
   }
 }
 function renderBrands(){
-  const list=$("brands");list.replaceChildren();for(const brand of ["all","Fujifilm","Sony","Canon"]){const b=el("button","",brand==="all"?"Tất cả":brand);b.dataset.brand=brand;b.setAttribute("aria-pressed",String(selectedBrand===brand));b.onclick=()=>{selectedBrand=brand;renderBrands();renderChoices();};list.append(b);}
+  const list=$("brands");list.replaceChildren();for(const brand of ["all",...new Set(E.CAT.cameras.map(c=>c.brand))]){const b=el("button","",brand==="all"?"Tất cả":brand);b.dataset.brand=brand;b.setAttribute("aria-pressed",String(selectedBrand===brand));b.onclick=()=>{selectedBrand=brand;renderBrands();renderChoices();};list.append(b);}
 }
 function renderCameraMeta(){
   const c=E.camera(state.camera_id);$("cameraMeta").replaceChildren();const mark=el("span");mark.innerHTML=icon("info");
@@ -172,10 +172,10 @@ function renderAnalysis(){
   $("profileSelect").value=state.profile;
 }
 const GROUPS=[
- ["HỆ MÀU",["film","style","pp","effect"]],
+ ["HỆ MÀU",["film","style","look","control","pp","effect"]],
  ["CÂN BẰNG TRẮNG",["wb","kelvin","wb_r","wb_b","wb_ab","wb_gm"]],
- ["ĐỘ SÁNG / PHƠI SÁNG",["highlight","shadow","contrast","dr","d_range_priority","htp","alo","exposure"]],
- ["MÀU SẮC & CHI TIẾT",["color","saturation","color_tone","sharpness","sharp_strength","sharp_fineness","sharp_threshold","nr","clarity","color_chrome","color_chrome_blue","grain_strength","grain_size","filter_effect","toning_effect"]]
+ ["ĐỘ SÁNG / PHƠI SÁNG",["highlight","shadow","look_highlight","look_shadow","contrast","brightness","fade","dr","d_range_priority","htp","alo","ad_lighting","exposure"]],
+ ["MÀU SẮC & CHI TIẾT",["color","saturation","color_tone","hue","quick_sharp","sharpness","sharpness_range","sharp_strength","sharp_fineness","sharp_threshold","nr","clarity","color_chrome","color_chrome_blue","grain_strength","grain_size","filter_effect","toning_effect"]]
 ];
 function renderResult(){
   const active=!!working;$("resultEmpty").hidden=active;$("recipeView").hidden=!active||!state.owner;$("recommendView").hidden=!active||state.owner;recipe=null;if(!active)return;
@@ -183,13 +183,21 @@ function renderResult(){
   if(!state.owner){renderRanked(E.rankCameras(a,p,state.body));return;}
   const c=E.camera(state.camera_id);recipe=E.recipe(a,state.camera_id,p,state.lens);
   $("recipeBrand").textContent=c.brand.toUpperCase()+" · "+c.model.toUpperCase();$("recipeProfile").textContent=E.profile(recipe.profile_id).name;$("recipeSensor").textContent=c.sensor+" · "+c.color_label;
-  const holder=$("settingRows");holder.replaceChildren();
+  renderRecipeSettings($("settingRows"),recipe,c);renderRecipeSteps($("steps"),recipe,c);
+}
+function renderRecipeSettings(holder,r,c){
+  holder.replaceChildren();const shown=new Set();
   for(const [label,fields] of GROUPS){const group=el("section","settings-group"),grid=el("div","setting-grid");
-    for(const k of fields){if(!(k in recipe.settings))continue;const row=el("div","setting-row"+(["film","style","d_range_priority","grain_strength","sharp_fineness","sharp_threshold","color_chrome","color_chrome_blue","filter_effect","toning_effect","htp","alo"].includes(k)?" full":""));row.dataset.setting=k;
-      row.append(el("small","",c.settings[k].label),el("b","",E.format(k,recipe.settings[k])));if(c.settings[k].note)row.title=c.settings[k].note;grid.append(row);}
+    for(const k of fields){if(!(k in r.settings))continue;shown.add(k);const row=el("div","setting-row"+(["film","style","look","control","d_range_priority","grain_strength","sharp_fineness","sharp_threshold","color_chrome","color_chrome_blue","filter_effect","toning_effect","htp","alo","ad_lighting"].includes(k)?" full":""));row.dataset.setting=k;
+      row.append(el("small","",c.settings[k].label),el("b","",E.format(k,r.settings[k],c)));if(c.settings[k].note)row.title=c.settings[k].note;grid.append(row);}
     if(grid.children.length){group.append(el("h4","",label),grid);holder.append(group);}
   }
-  const steps=$("steps");steps.replaceChildren(el("p","",c.menu));const ul=el("ul");recipe.notes.forEach(t=>ul.append(el("li","",t)));steps.append(ul);
+  // Newly added catalog keys still render, even before UI grouping is expanded.
+  const missing=Object.keys(r.settings).filter(k=>!shown.has(k));if(missing.length){const group=el("section","settings-group"),grid=el("div","setting-grid");
+  missing.forEach(k=>{const row=el("div","setting-row full");row.dataset.setting=k;row.append(el("small","",c.settings[k].label),el("b","",E.format(k,r.settings[k],c)));grid.append(row);});group.append(el("h4","","KHÁC"),grid);holder.append(group);}
+}
+function renderRecipeSteps(steps,r,c){
+  steps.replaceChildren(el("p","",c.menu));const ul=el("ul");r.notes.forEach(t=>ul.append(el("li","",t)));steps.append(ul);
   for(const [i,url] of c.sources.entries()){let link=el("a","","Tài liệu hãng "+(i+1)+" ↗");link.href=url;link.target="_blank";link.rel="noopener";steps.append(link,el("br"));}
 }
 function renderRanked(items){
@@ -221,13 +229,56 @@ function renderHistory(){
 }
 $("clearHistory").onclick=()=>{if(!confirm("Xóa toàn bộ lịch sử và ảnh thu nhỏ trong trình duyệt này?"))return;clearActive(false);renderHistory();notify("Đã xóa lịch sử cục bộ.");};
 function renderCatalog(){
-  const root=$("catalogList");root.replaceChildren();for(const c of E.CAT.cameras){
+  const root=$("catalogList");root.replaceChildren();const type=$("catalogKind").value;const found=E.searchCameras($("catalogSearch").value,$("catalogBrand").value).filter(c=>type==="all"||c.type===type);$("catalogCount").textContent=found.length+" / "+E.CAT.cameras.length+" MODELS";if(!found.length){root.append(el("div","empty-search","Không tìm thấy model phù hợp."));return;}for(const c of found){
     const card=el("article","catalog-card"),art=el("div","device-art");art.innerHTML=icon("camera");card.append(art,el("span","cat-brand",c.brand.toUpperCase()),el("h3","",c.model),el("p","cat-spec",c.kind+" · "+c.sensor+" · "+c.processor));
     let ul=el("ul");c.features.forEach(f=>ul.append(el("li","",f)));card.append(ul);
-    let b=el("button","text-button","Dùng máy này →");b.onclick=()=>{state.camera_id=c.id;state.owner=true;state.lens=c.lens_options[0];selectedBrand="all";$("cameraSearch").value="";renderAll();saveActive();location.hash="#studio";};card.append(b);
+    let b=el("button","text-button","Dùng máy này →");b.onclick=()=>{state.camera_id=c.id;state.owner=true;state.lens=c.lens_options[0];selectedBrand="all";$("cameraSearch").value="";renderAll();saveActive();location.hash="#studio";};const cp=el("button","text-button","Xem công thức mẫu");cp.onclick=()=>{presetState.camera_id=c.id;presetState.lens=c.lens_options[0];persistPreset();location.hash="#presets";};const arow=el("div","catalog-actions");arow.append(b,cp);card.append(arow);
     const d=el("details"),sum=el("summary","","Tài liệu đối chiếu");d.append(sum);c.sources.forEach((url,i)=>{const a=el("a","","Tài liệu hãng "+(i+1)+" ↗");a.href=url;a.target="_blank";a.rel="noopener";d.append(a);});card.append(d);root.append(card);
   }
 }
+const PRESET_KEY="tonesnap.preset_library.v1";
+let presetState={camera_id:null,profile_id:"warm-film",lens:"Chưa chọn"},currentPreset=null;
+function loadPreset(){
+  try{const v=JSON.parse(localStorage.getItem(PRESET_KEY)||"null");if(v&&E.camera(v.camera_id)&&E.profile(v.profile_id))presetState={camera_id:v.camera_id,profile_id:v.profile_id,lens:typeof v.lens==="string"?v.lens:"Chưa chọn"};}catch(_){}
+}
+function persistPreset(){try{localStorage.setItem(PRESET_KEY,JSON.stringify(presetState));}catch(_){}}
+function buildLibrary(){
+  const brands=["all",...new Set(E.CAT.cameras.map(c=>c.brand))];
+  for(const brand of brands){const o=el("option","",brand==="all"?"Tất cả hãng":brand);o.value=brand;$("catalogBrand").append(o);}
+  for(const brand of brands.filter(x=>x!=="all")){const group=el("optgroup");group.label=brand;for(const c of E.CAT.cameras.filter(x=>x.brand===brand)){const o=el("option","",c.brand+" "+c.model);o.value=c.id;group.append(o);}$("presetCamera").append(group);}
+  for(const category of ["all",...new Set(E.CAT.color_profiles.map(p=>p.category))]){const o=el("option","",category==="all"?"Tất cả tone":category);o.value=category;$("presetCategory").append(o);}
+  $("studioCameraCount").textContent=E.CAT.cameras.length;$("presetCount").textContent=E.CAT.color_profiles.length+" TONE · "+E.CAT.cameras.length+" MÁY";
+  $("openPresets").onclick=()=>{presetState.camera_id=state.camera_id;presetState.lens=state.lens;persistPreset();location.hash="#presets";};
+  $("catalogSearch").oninput=renderCatalog;$("catalogBrand").onchange=renderCatalog;$("catalogKind").onchange=renderCatalog;
+  $("presetCamera").onchange=()=>{presetState.camera_id=$("presetCamera").value;presetState.lens=E.camera(presetState.camera_id).lens_options[0];renderPresetLibrary();persistPreset();};
+  $("presetLens").onchange=()=>{presetState.lens=$("presetLens").value;renderPresetResult();persistPreset();};
+  $("presetSearch").oninput=renderPresetCards;$("presetCategory").onchange=renderPresetCards;
+  $("copyPreset").onclick=async()=>{if(currentPreset)notify(await copy(E.recipeText(currentPreset))?"Đã sao chép công thức mẫu.":"Không sao chép được.");};
+  $("exportPreset").onclick=()=>{if(!currentPreset)return;const out={schema_version:1,analysis:null,recipe:currentPreset};const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));const a=el("a");a.href=url;a.download="tonesnap-preset-"+currentPreset.camera_id+"-"+currentPreset.profile_id+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Đã chuẩn bị công thức JSON.");};
+}
+function renderPresetLibrary(){
+  if(!E.camera(presetState.camera_id)){presetState.camera_id=state.camera_id;presetState.lens=state.lens;}
+  const c=E.camera(presetState.camera_id);
+  $("presetCamera").value=c.id;$("presetCameraMeta").textContent=c.sensor+" · "+c.color_label;
+  const lens=$("presetLens");lens.replaceChildren();c.lens_options.forEach(x=>{const o=el("option","",x);o.value=x;lens.append(o);});if(!c.lens_options.includes(presetState.lens))presetState.lens=c.lens_options[0];lens.value=presetState.lens;lens.disabled=c.type==="compact";
+  renderPresetCards();renderPresetResult();persistPreset();
+}
+function renderPresetCards(){
+  const root=$("presetCards");root.replaceChildren();const found=E.searchProfiles($("presetSearch").value,$("presetCategory").value);
+  if(!found.length){root.append(el("div","empty-search","Không tìm thấy tone. Thử film, pastel, hoàng hôn…"));return;}
+  for(const p of found){const b=el("button","preset-card");b.dataset.preset=p.id;b.setAttribute("aria-pressed",String(presetState.profile_id===p.id));
+    const pal=el("div","mini-palette");for(const color of p.palette){const i=el("i");i.style.background=color;pal.append(i);}
+    b.append(el("span","preset-tag",p.category),pal,el("b","",p.name),el("small","",p.summary));
+    b.onclick=()=>{presetState.profile_id=p.id;renderPresetCards();renderPresetResult();persistPreset();if(window.innerWidth<=800)$("presetResult").scrollIntoView({behavior:"smooth",block:"start"});};root.append(b);}
+}
+function renderPresetResult(){
+  const c=E.camera(presetState.camera_id),p=E.profile(presetState.profile_id);
+  if(!c||!p)return;
+  currentPreset=E.presetRecipe(c.id,p.id,presetState.lens);
+  $("presetBrand").textContent=c.brand.toUpperCase()+" · "+c.model.toUpperCase();$("presetName").textContent=p.name;$("presetSensor").textContent=c.sensor+" · "+c.color_label;
+  const swatches=$("presetSwatches");swatches.replaceChildren();p.palette.forEach(hex=>{const i=el("i");i.style.background=hex;swatches.append(i);});
+  renderRecipeSettings($("presetSettings"),currentPreset,c);renderRecipeSteps($("presetSteps"),currentPreset,c);
+}
 function renderAll(){renderOwner();renderChoices();renderBrands();renderCameraMeta();renderAnalysis();renderResult();$("storeThumb").checked=state.storeThumb;}
-load();buildDemos();if(state.active_id){const old=state.history.find(x=>x.id===state.active_id);if(old)restore(old);}renderAll();navigate(location.hash.slice(1));
+load();loadPreset();buildDemos();buildLibrary();if(state.active_id){const old=state.history.find(x=>x.id===state.active_id);if(old)restore(old);}renderAll();navigate(location.hash.slice(1));
 })();

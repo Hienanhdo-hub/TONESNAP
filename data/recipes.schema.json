@@ -17,7 +17,11 @@
               "airy",
               "classic",
               "vivid",
-              "mono"
+              "mono",
+              "sunset",
+              "flash-retro",
+              "peach-skin",
+              "forest-matte"
             ]
           },
           "name": {
@@ -72,6 +76,18 @@
             },
             "minItems": 5,
             "maxItems": 5
+          },
+          "category": {
+            "type": "string"
+          },
+          "shooting_tip": {
+            "type": "string"
+          },
+          "auto_detect": {
+            "type": "boolean"
+          },
+          "example_status": {
+            "const": "illustration"
           }
         },
         "required": [
@@ -80,7 +96,11 @@
           "tags",
           "summary",
           "target",
-          "palette"
+          "palette",
+          "category",
+          "shooting_tip",
+          "auto_detect",
+          "example_status"
         ],
         "additionalProperties": false
       }
@@ -103,7 +123,11 @@
               "airy",
               "classic",
               "vivid",
-              "mono"
+              "mono",
+              "sunset",
+              "flash-retro",
+              "peach-skin",
+              "forest-matte"
             ]
           },
           "tags": {

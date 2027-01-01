@@ -18,11 +18,18 @@
         "airy",
         "classic",
         "vivid",
-        "mono"
+        "mono",
+        "sunset",
+        "flash-retro",
+        "peach-skin",
+        "forest-matte"
       ]
     },
     "method": {
-      "const": "bounded-heuristic-v1"
+      "enum": [
+        "bounded-heuristic-v1",
+        "curated-preset-v1"
+      ]
     },
     "lens": {
       "type": [

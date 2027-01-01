@@ -130,7 +130,11 @@
         "airy",
         "classic",
         "vivid",
-        "mono"
+        "mono",
+        "sunset",
+        "flash-retro",
+        "peach-skin",
+        "forest-matte"
       ]
     }
   },

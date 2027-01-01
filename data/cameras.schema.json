@@ -44,7 +44,9 @@
             "enum": [
               "film_simulation",
               "creative_style",
-              "picture_style"
+              "creative_look",
+              "picture_style",
+              "picture_control"
             ]
           },
           "settings": {
