@@ -51,3 +51,8 @@ python data/sync_catalog.py
 node --check engine.js
 node --check app.js
 Xem docs/TESTING.md ghi rõ kiểm thử thật sự đã chạy. 
+
+## V0.3: Capture conditions / Bối cảnh chụp
+ToneSnap now includes local JPEG EXIF reading, a reference-evidence section and a separate target shoot questionnaire. Change lighting, flash, lens aperture, focal length, blur, subject motion and reference editing status; the resulting in-camera recipe and shooting plan react within model limits. Switch VI/EN at the top. Six illustrative reference studies use original palette swatches rather than third-party photos.
+
+See [capture context documentation](docs/CAPTURE_CONTEXT.md), [context schema](data/capture-context.schema.json), and run `node tests/context.cjs`.

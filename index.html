@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#faf8f3"><title>ToneSnap — Bắt màu ảnh, chụp theo cách của bạn</title><meta name="description" content="Phân tích màu ảnh mẫu và tạo công thức màu tương ứng theo máy ảnh của bạn."><link rel="stylesheet" href="./style.css"><link rel="icon" href="./icon.svg" type="image/svg+xml"></head>
 <body>
 <a class="skip" href="#main">Đến nội dung</a>
-<header><div class="head"><a href="#studio" class="brand"><span class="logo-mark" data-icon="lens"></span><span>Tone<span>Snap</span><small>THE COLOR NOTEBOOK</small></span></a><nav class="nav desktop" aria-label="Điều hướng"><button data-tab="studio" aria-current="page"><span data-icon="scan"></span>Studio màu</button><button data-tab="presets"><span data-icon="book"></span>Công thức</button><button data-tab="history"><span data-icon="clock"></span>Lịch sử</button><button data-tab="catalog"><span data-icon="camera"></span>Máy ảnh</button></nav><span class="badge beta"><i></i> LOCAL BETA · 02</span></div></header>
+<header><div class="head"><a href="#studio" class="brand"><span class="logo-mark" data-icon="lens"></span><span>Tone<span>Snap</span><small>THE COLOR NOTEBOOK</small></span></a><nav class="nav desktop" aria-label="Điều hướng"><button data-tab="studio" aria-current="page"><span data-icon="scan"></span>Studio màu</button><button data-tab="presets"><span data-icon="book"></span>Công thức</button><button data-tab="history"><span data-icon="clock"></span>Lịch sử</button><button data-tab="catalog"><span data-icon="camera"></span>Máy ảnh</button></nav><div class="head-tools"><div class="lang-switch" data-no-i18n role="group" aria-label="Language"><button type="button" data-language="vi" aria-label="Tiếng Việt" aria-pressed="true">VI</button><button type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button></div><span class="badge beta"><i></i> LOCAL BETA · 03</span></div></div></header>
 <main id="main" class="shell">
 <section id="studio" class="view">
   <div class="hero"><div><div class="eyebrow"><span class="dot"></span> BẮT MÀU THEO CẢM HỨNG</div><h1>Thấy màu đẹp?<br><em>Chụp lại màu ấy.</em></h1><p>Một ảnh mẫu, một chiếc máy ảnh, một công thức để bắt đầu.</p></div><div class="hero-motif" aria-hidden="true"><div class="globe"><i></i><i></i><i></i><i></i><i></i></div><span>01 /<br>COLOR STUDY</span></div></div>
@@ -32,6 +32,7 @@
       </div>
       <div class="camera-foot"><span data-icon="info"></span><p>Danh mục hỗ trợ <b id="studioCameraCount">18</b> model được đối chiếu tài liệu hãng. Không chọn nhầm phiên bản đời khác.</p></div>
     </article>
+    <article class="panel context-panel" id="contextForm" data-no-i18n></article>
     <article class="panel analysis-panel">
       <div class="panel-head"><span class="index">03</span><div><h2>Bản đồ màu</h2><p>Những màu và sắc độ quan sát được trong ảnh.</p></div><span id="analysisBadge" class="mini-badge">CHỜ ẢNH</span></div>
       <div id="analysisEmpty" class="empty"><span class="empty-icon" data-icon="palette"></span><b>Màu sắc đang chờ được khám phá.</b><p>Chọn ảnh ở bước 01 để xem bảng màu, histogram và nhận diện phong cách.</p></div>
@@ -49,11 +50,11 @@
       <div id="resultEmpty" class="empty"><span class="empty-icon" data-icon="sliders"></span><b>Công thức sẽ hiện ở đây.</b><p>Chọn ảnh mẫu. Nếu chưa có máy, ToneSnap sẽ gợi ý thiết bị phù hợp thay vì thông số.</p></div>
       <div id="recipeView" hidden><div class="recipe-hero"><div><span id="recipeBrand" class="micro"></span><h3 id="recipeProfile"></h3><p id="recipeSensor"></p></div><span class="recipe-icon" data-icon="camera"></span></div>
         <div class="recipe-note"><span data-icon="info"></span><span>Công thức khởi điểm dựa vào màu quan sát, không phải preset chính xác của ảnh gốc.</span></div>
-        <div id="settingRows"></div>
+        <div id="settingRows"></div><div id="capturePlan" data-no-i18n></div>
         <div class="actions"><button id="copyRecipe" class="primary"><span data-icon="copy"></span>Sao chép công thức</button><button id="exportRecipe" class="outline" title="Tải JSON" aria-label="Tải JSON" data-icon="download"></button></div>
         <details id="menuDetails"><summary><span data-icon="book"></span>Cài trên máy thế nào?<span class="chev" data-icon="chev"></span></summary><div id="steps"></div></details>
       </div>
-      <div id="recommendView" hidden><div class="recipe-note"><span data-icon="info"></span><span>Đây là gợi ý theo tính năng chỉnh màu, không phải độ trùng màu đã đo, và không có báo giá trực tiếp.</span></div><div id="ranked"></div></div>
+      <div id="recommendView" hidden><div class="recipe-note"><span data-icon="info"></span><span>Đây là gợi ý theo tính năng chỉnh màu, không phải độ trùng màu đã đo, và không có báo giá trực tiếp.</span></div><div id="ranked"></div><div id="genericCapturePlan" data-no-i18n></div></div>
     </article>
   </div>
   <div class="save-note"><div><span data-icon="clock"></span><span>Ghi nhớ lần phân tích này trong trình duyệt.</span></div><label class="switch"><input type="checkbox" id="storeThumb" checked><span></span>Lưu ảnh thu nhỏ</label></div>
@@ -76,7 +77,7 @@
    <div class="recipe-hero"><div><span class="micro" id="presetBrand"></span><h3 id="presetName"></h3><p id="presetSensor"></p></div><span class="recipe-icon" data-icon="camera"></span></div>
    <div id="presetSwatches" class="preset-swatches"></div><p class="preset-caption">Bảng màu minh họa · không phải kết quả đã đo.</p>
    <div class="recipe-note"><span data-icon="info"></span><span>Đây là công thức khởi điểm độc lập do ToneSnap xây dựng, chưa kiểm nghiệm trực tiếp trên máy ảnh. Màu thực phụ thuộc ánh sáng, lens và phơi sáng.</span></div>
-   <div id="presetSettings"></div>
+   <div id="presetSettings"></div><div id="presetCapturePlan" data-no-i18n></div>
    <div class="actions"><button id="copyPreset" class="primary"><span data-icon="copy"></span>Sao chép công thức</button><button id="exportPreset" class="outline" aria-label="Tải JSON công thức mẫu" title="Tải JSON" data-icon="download"></button></div>
    <details id="presetMenu"><summary><span data-icon="book"></span>Cách cài & chụp thử<span class="chev" data-icon="chev"></span></summary><div id="presetSteps"></div></details>
  </article>
@@ -84,9 +85,9 @@
 </section>
 <section id="history" class="view" hidden><div class="subhero"><div><span class="eyebrow"><i class="dot"></i> SỔ TAY CÁ NHÂN</span><h1>Lịch sử <em>màu.</em></h1><p>Mở lại công thức, đổi máy bất kỳ lúc nào. Dữ liệu chỉ ở trình duyệt này.</p></div><button class="outline danger" id="clearHistory"><span data-icon="trash"></span>Xóa tất cả</button></div><div id="historyList"></div><div class="footer-note">Tối đa 12 lần, lưu ảnh thu nhỏ tùy chọn. Không có tài khoản hoặc đồng bộ đám mây.</div></section>
 <section id="catalog" class="view" hidden><div class="subhero"><div><span class="eyebrow"><i class="dot"></i> DANH MỤC MODEL</span><h1>Hiểu từng <em>chiếc máy.</em></h1><p>Không dùng chung setting cho mọi hãng. Khả năng điều chỉnh được đối chiếu theo tài liệu chính thức.</p></div><span class="badge beta" id="catalogCount">18 MODELS</span></div><div class="panel catalog-filters"><div class="search-box"><span data-icon="search"></span><input id="catalogSearch" aria-label="Tìm trong danh mục máy ảnh" placeholder="Tìm model, ví dụ X100VI, R50…" autocomplete="off"></div><select id="catalogBrand" aria-label="Lọc hãng"></select><select id="catalogKind" aria-label="Lọc loại máy"><option value="all">Tất cả loại máy</option><option value="compact">Compact</option><option value="mirrorless">Mirrorless</option></select></div><div id="catalogList" class="catalog-grid"></div><div class="footer-note">Phần mềm độc lập, không liên kết chính thức với Fujifilm, Sony, Canon hoặc Nikon.</div></section>
-<footer><span><b>ToneSnap</b> · Công cụ thử nghiệm màu ảnh.</span><span>LOCAL ANALYSIS / NO LOGIN · V0.2</span></footer>
+<footer><span><b>ToneSnap</b> · Công cụ thử nghiệm màu ảnh.</span><span>LOCAL ANALYSIS / NO LOGIN · V0.3</span></footer>
 </main>
 <nav class="nav mobile" aria-label="Điều hướng điện thoại"><button data-tab="studio" aria-current="page"><span data-icon="scan"></span>Studio màu</button><button data-tab="presets"><span data-icon="book"></span>Công thức</button><button data-tab="history"><span data-icon="clock"></span>Lịch sử</button><button data-tab="catalog"><span data-icon="camera"></span>Máy ảnh</button></nav>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="./data/catalog.js"></script><script src="./engine.js"></script><script src="./app.js"></script>
+<script src="./data/catalog.js"></script><script src="./engine.js"></script><script src="./context.js"></script><script src="./data/reference-studies.js"></script><script src="./i18n.js"></script><script src="./context-ui.js"></script><script src="./app.js"></script>
 </body></html>

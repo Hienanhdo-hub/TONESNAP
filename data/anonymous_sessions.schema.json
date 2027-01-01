@@ -77,6 +77,9 @@
           },
           "profile": {
             "type": "string"
+          },
+          "context": {
+            "$ref": "capture-context.schema.json"
           }
         },
         "required": [
@@ -94,6 +97,9 @@
         "additionalProperties": false
       },
       "maxItems": 12
+    },
+    "context": {
+      "$ref": "capture-context.schema.json"
     }
   },
   "required": [
