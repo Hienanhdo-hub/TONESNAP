@@ -1,0 +1,814 @@
+{
+  "schema_version": 1,
+  "color_profiles": [
+    {
+      "id": "warm-film",
+      "name": "Film ấm",
+      "tags": [
+        "vintage",
+        "film",
+        "ấm"
+      ],
+      "summary": "Màu vàng nâu dịu, độ bão hòa vừa thấp, highlight mềm.",
+      "target": {
+        "warmth": 0.14,
+        "saturation": 0.37,
+        "contrast": 0.48,
+        "brightness": 0.52
+      },
+      "palette": [
+        "#563e30",
+        "#b98258",
+        "#e0c39d",
+        "#847963",
+        "#d7b683"
+      ]
+    },
+    {
+      "id": "moody",
+      "name": "Moody trầm",
+      "tags": [
+        "moody",
+        "cinematic",
+        "tối"
+      ],
+      "summary": "Vùng tối sâu, sắc xanh hoặc trung tính, độ bão hòa thấp.",
+      "target": {
+        "warmth": -0.09,
+        "saturation": 0.25,
+        "contrast": 0.68,
+        "brightness": 0.33
+      },
+      "palette": [
+        "#192a30",
+        "#455764",
+        "#7d8681",
+        "#946c59",
+        "#d0bba1"
+      ]
+    },
+    {
+      "id": "airy",
+      "name": "Trong trẻo",
+      "tags": [
+        "airy",
+        "pastel",
+        "sáng"
+      ],
+      "summary": "Tông sáng, vùng tối nâng nhẹ, màu mềm.",
+      "target": {
+        "warmth": 0.01,
+        "saturation": 0.23,
+        "contrast": 0.33,
+        "brightness": 0.74
+      },
+      "palette": [
+        "#86aaa2",
+        "#c6d1c4",
+        "#f0e8d4",
+        "#d7a9a4",
+        "#8294a5"
+      ]
+    },
+    {
+      "id": "classic",
+      "name": "Cổ điển dịu",
+      "tags": [
+        "classic",
+        "film",
+        "muted"
+      ],
+      "summary": "Màu trung tính, hơi nhạt, tương phản vừa.",
+      "target": {
+        "warmth": 0,
+        "saturation": 0.22,
+        "contrast": 0.5,
+        "brightness": 0.49
+      },
+      "palette": [
+        "#3b4a44",
+        "#8b9380",
+        "#c7b6a0",
+        "#877d6d",
+        "#c5ceca"
+      ]
+    },
+    {
+      "id": "vivid",
+      "name": "Sắc màu rực",
+      "tags": [
+        "vivid",
+        "phong cảnh",
+        "tươi"
+      ],
+      "summary": "Nhiều màu nổi, mặt sáng/tối rõ.",
+      "target": {
+        "warmth": 0.02,
+        "saturation": 0.68,
+        "contrast": 0.58,
+        "brightness": 0.59
+      },
+      "palette": [
+        "#256f61",
+        "#f1bf50",
+        "#db6454",
+        "#377dba",
+        "#e1dbb5"
+      ]
+    },
+    {
+      "id": "mono",
+      "name": "Đen trắng",
+      "tags": [
+        "monochrome",
+        "b&w",
+        "classic"
+      ],
+      "summary": "Tái hiện sắc độ không màu, chú trọng highlight/shadow.",
+      "target": {
+        "warmth": 0,
+        "saturation": 0,
+        "contrast": 0.6,
+        "brightness": 0.5
+      },
+      "palette": [
+        "#222222",
+        "#626262",
+        "#9a9a9a",
+        "#c3c3c3",
+        "#e4e4e4"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "fuji-xs10-warm-film",
+      "camera_id": "fuji-xs10",
+      "profile_id": "warm-film",
+      "tags": [
+        "vintage",
+        "film",
+        "ấm"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 2,
+        "wb_b": -2,
+        "highlight": -1,
+        "shadow": 0,
+        "color": -1,
+        "sharpness": -1,
+        "nr": -2,
+        "clarity": 0,
+        "grain_strength": "Weak",
+        "grain_size": "Small",
+        "color_chrome": "Off",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": 0,
+        "film": "CLASSIC Neg."
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xs10-moody",
+      "camera_id": "fuji-xs10",
+      "profile_id": "moody",
+      "tags": [
+        "moody",
+        "cinematic",
+        "tối"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": -1,
+        "wb_b": 1,
+        "highlight": 0,
+        "shadow": 2,
+        "color": -2,
+        "sharpness": 0,
+        "nr": 0,
+        "clarity": 0,
+        "grain_strength": "Off",
+        "color_chrome": "Weak",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": -0.3,
+        "film": "CLASSIC CHROME"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xs10-airy",
+      "camera_id": "fuji-xs10",
+      "profile_id": "airy",
+      "tags": [
+        "airy",
+        "pastel",
+        "sáng"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 0,
+        "wb_b": 0,
+        "highlight": -2,
+        "shadow": -2,
+        "color": -1,
+        "sharpness": -1,
+        "nr": 0,
+        "clarity": 0,
+        "grain_strength": "Off",
+        "color_chrome": "Off",
+        "color_chrome_blue": "Off",
+        "dr": "DR200",
+        "d_range_priority": "Off",
+        "exposure": 0.3,
+        "film": "ASTIA / Soft"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xs10-classic",
+      "camera_id": "fuji-xs10",
+      "profile_id": "classic",
+      "tags": [
+        "classic",
+        "film",
+        "muted"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 0,
+        "wb_b": 0,
+        "highlight": -1,
+        "shadow": 0,
+        "color": -1,
+        "sharpness": -1,
+        "nr": 0,
+        "clarity": 0,
+        "grain_strength": "Weak",
+        "grain_size": "Small",
+        "color_chrome": "Off",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": 0,
+        "film": "CLASSIC CHROME"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xs10-vivid",
+      "camera_id": "fuji-xs10",
+      "profile_id": "vivid",
+      "tags": [
+        "vivid",
+        "phong cảnh",
+        "tươi"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 0,
+        "wb_b": 0,
+        "highlight": 0,
+        "shadow": 1,
+        "color": 1,
+        "sharpness": 1,
+        "nr": 0,
+        "clarity": 0,
+        "grain_strength": "Off",
+        "color_chrome": "Weak",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": 0,
+        "film": "Velvia / Vivid"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xs10-mono",
+      "camera_id": "fuji-xs10",
+      "profile_id": "mono",
+      "tags": [
+        "monochrome",
+        "b&w",
+        "classic"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 0,
+        "wb_b": 0,
+        "highlight": 0,
+        "shadow": 1,
+        "sharpness": -1,
+        "nr": -2,
+        "clarity": 0,
+        "grain_strength": "Weak",
+        "grain_size": "Small",
+        "color_chrome": "Off",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": 0,
+        "film": "ACROS"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xt30ii-warm-film",
+      "camera_id": "fuji-xt30ii",
+      "profile_id": "warm-film",
+      "tags": [
+        "vintage",
+        "film",
+        "ấm"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 2,
+        "wb_b": -2,
+        "highlight": -1,
+        "shadow": 0,
+        "color": -1,
+        "sharpness": -1,
+        "nr": -2,
+        "clarity": 0,
+        "grain_strength": "Weak",
+        "grain_size": "Small",
+        "color_chrome": "Off",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": 0,
+        "film": "CLASSIC Neg."
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xt30ii-moody",
+      "camera_id": "fuji-xt30ii",
+      "profile_id": "moody",
+      "tags": [
+        "moody",
+        "cinematic",
+        "tối"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": -1,
+        "wb_b": 1,
+        "highlight": 0,
+        "shadow": 2,
+        "color": -2,
+        "sharpness": 0,
+        "nr": 0,
+        "clarity": 0,
+        "grain_strength": "Off",
+        "color_chrome": "Weak",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": -0.3,
+        "film": "CLASSIC CHROME"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xt30ii-airy",
+      "camera_id": "fuji-xt30ii",
+      "profile_id": "airy",
+      "tags": [
+        "airy",
+        "pastel",
+        "sáng"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 0,
+        "wb_b": 0,
+        "highlight": -2,
+        "shadow": -2,
+        "color": -1,
+        "sharpness": -1,
+        "nr": 0,
+        "clarity": 0,
+        "grain_strength": "Off",
+        "color_chrome": "Off",
+        "color_chrome_blue": "Off",
+        "dr": "DR200",
+        "d_range_priority": "Off",
+        "exposure": 0.3,
+        "film": "ASTIA / Soft"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xt30ii-classic",
+      "camera_id": "fuji-xt30ii",
+      "profile_id": "classic",
+      "tags": [
+        "classic",
+        "film",
+        "muted"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 0,
+        "wb_b": 0,
+        "highlight": -1,
+        "shadow": 0,
+        "color": -1,
+        "sharpness": -1,
+        "nr": 0,
+        "clarity": 0,
+        "grain_strength": "Weak",
+        "grain_size": "Small",
+        "color_chrome": "Off",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": 0,
+        "film": "CLASSIC CHROME"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xt30ii-vivid",
+      "camera_id": "fuji-xt30ii",
+      "profile_id": "vivid",
+      "tags": [
+        "vivid",
+        "phong cảnh",
+        "tươi"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 0,
+        "wb_b": 0,
+        "highlight": 0,
+        "shadow": 1,
+        "color": 1,
+        "sharpness": 1,
+        "nr": 0,
+        "clarity": 0,
+        "grain_strength": "Off",
+        "color_chrome": "Weak",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": 0,
+        "film": "Velvia / Vivid"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "fuji-xt30ii-mono",
+      "camera_id": "fuji-xt30ii",
+      "profile_id": "mono",
+      "tags": [
+        "monochrome",
+        "b&w",
+        "classic"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_r": 0,
+        "wb_b": 0,
+        "highlight": 0,
+        "shadow": 1,
+        "sharpness": -1,
+        "nr": -2,
+        "clarity": 0,
+        "grain_strength": "Weak",
+        "grain_size": "Small",
+        "color_chrome": "Off",
+        "color_chrome_blue": "Off",
+        "dr": "DR100",
+        "d_range_priority": "Off",
+        "exposure": 0,
+        "film": "ACROS"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "sony-zve10-warm-film",
+      "camera_id": "sony-zve10",
+      "profile_id": "warm-film",
+      "tags": [
+        "vintage",
+        "film",
+        "ấm"
+      ],
+      "settings": {
+        "pp": "Off",
+        "effect": "Off",
+        "wb": "Auto",
+        "wb_ab": 2,
+        "wb_gm": 0,
+        "contrast": -1,
+        "saturation": -1,
+        "sharpness": -1,
+        "exposure": 0,
+        "style": "Portrait"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "sony-zve10-moody",
+      "camera_id": "sony-zve10",
+      "profile_id": "moody",
+      "tags": [
+        "moody",
+        "cinematic",
+        "tối"
+      ],
+      "settings": {
+        "pp": "Off",
+        "effect": "Off",
+        "wb": "Auto",
+        "wb_ab": -1,
+        "wb_gm": 0,
+        "contrast": 2,
+        "saturation": -2,
+        "sharpness": 0,
+        "exposure": -0.3,
+        "style": "Standard"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "sony-zve10-airy",
+      "camera_id": "sony-zve10",
+      "profile_id": "airy",
+      "tags": [
+        "airy",
+        "pastel",
+        "sáng"
+      ],
+      "settings": {
+        "pp": "Off",
+        "effect": "Off",
+        "wb": "Auto",
+        "wb_ab": 0,
+        "wb_gm": 0,
+        "contrast": -2,
+        "saturation": -1,
+        "sharpness": -1,
+        "exposure": 0.3,
+        "style": "Portrait"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "sony-zve10-classic",
+      "camera_id": "sony-zve10",
+      "profile_id": "classic",
+      "tags": [
+        "classic",
+        "film",
+        "muted"
+      ],
+      "settings": {
+        "pp": "Off",
+        "effect": "Off",
+        "wb": "Auto",
+        "wb_ab": 0,
+        "wb_gm": 0,
+        "contrast": -1,
+        "saturation": -1,
+        "sharpness": -1,
+        "exposure": 0,
+        "style": "Standard"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "sony-zve10-vivid",
+      "camera_id": "sony-zve10",
+      "profile_id": "vivid",
+      "tags": [
+        "vivid",
+        "phong cảnh",
+        "tươi"
+      ],
+      "settings": {
+        "pp": "Off",
+        "effect": "Off",
+        "wb": "Auto",
+        "wb_ab": 0,
+        "wb_gm": 0,
+        "contrast": 1,
+        "saturation": 1,
+        "sharpness": 1,
+        "exposure": 0,
+        "style": "Vivid"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "sony-zve10-mono",
+      "camera_id": "sony-zve10",
+      "profile_id": "mono",
+      "tags": [
+        "monochrome",
+        "b&w",
+        "classic"
+      ],
+      "settings": {
+        "pp": "Off",
+        "effect": "Off",
+        "wb": "Auto",
+        "wb_ab": 0,
+        "wb_gm": 0,
+        "contrast": 1,
+        "sharpness": 0,
+        "exposure": 0,
+        "style": "Black & White"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "canon-g7xii-warm-film",
+      "camera_id": "canon-g7xii",
+      "profile_id": "warm-film",
+      "tags": [
+        "vintage",
+        "film",
+        "ấm"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_ab": 2,
+        "wb_gm": 0,
+        "contrast": -1,
+        "saturation": -1,
+        "color_tone": 0,
+        "sharp_strength": 2,
+        "sharp_fineness": "Default",
+        "sharp_threshold": "Default",
+        "htp": "Off",
+        "alo": "Disable",
+        "exposure": 0,
+        "style": "Portrait"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "canon-g7xii-moody",
+      "camera_id": "canon-g7xii",
+      "profile_id": "moody",
+      "tags": [
+        "moody",
+        "cinematic",
+        "tối"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_ab": -1,
+        "wb_gm": 0,
+        "contrast": 2,
+        "saturation": -2,
+        "color_tone": 0,
+        "sharp_strength": 3,
+        "sharp_fineness": "Default",
+        "sharp_threshold": "Default",
+        "htp": "Off",
+        "alo": "Disable",
+        "exposure": -0.3,
+        "style": "Neutral"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "canon-g7xii-airy",
+      "camera_id": "canon-g7xii",
+      "profile_id": "airy",
+      "tags": [
+        "airy",
+        "pastel",
+        "sáng"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_ab": 0,
+        "wb_gm": 0,
+        "contrast": -2,
+        "saturation": -1,
+        "color_tone": 0,
+        "sharp_strength": 2,
+        "sharp_fineness": "Default",
+        "sharp_threshold": "Default",
+        "htp": "Off",
+        "alo": "Low",
+        "exposure": 0.3,
+        "style": "Portrait"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "canon-g7xii-classic",
+      "camera_id": "canon-g7xii",
+      "profile_id": "classic",
+      "tags": [
+        "classic",
+        "film",
+        "muted"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_ab": 0,
+        "wb_gm": 0,
+        "contrast": -1,
+        "saturation": -1,
+        "color_tone": 0,
+        "sharp_strength": 2,
+        "sharp_fineness": "Default",
+        "sharp_threshold": "Default",
+        "htp": "Off",
+        "alo": "Disable",
+        "exposure": 0,
+        "style": "Neutral"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "canon-g7xii-vivid",
+      "camera_id": "canon-g7xii",
+      "profile_id": "vivid",
+      "tags": [
+        "vivid",
+        "phong cảnh",
+        "tươi"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_ab": 0,
+        "wb_gm": 0,
+        "contrast": 1,
+        "saturation": 1,
+        "color_tone": 0,
+        "sharp_strength": 4,
+        "sharp_fineness": "Default",
+        "sharp_threshold": "Default",
+        "htp": "Off",
+        "alo": "Disable",
+        "exposure": 0,
+        "style": "Landscape"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    },
+    {
+      "id": "canon-g7xii-mono",
+      "camera_id": "canon-g7xii",
+      "profile_id": "mono",
+      "tags": [
+        "monochrome",
+        "b&w",
+        "classic"
+      ],
+      "settings": {
+        "wb": "Auto",
+        "wb_ab": 0,
+        "wb_gm": 0,
+        "contrast": 1,
+        "sharp_strength": 3,
+        "sharp_fineness": "Default",
+        "sharp_threshold": "Default",
+        "htp": "Off",
+        "alo": "Disable",
+        "exposure": 0,
+        "style": "Monochrome",
+        "filter_effect": "None",
+        "toning_effect": "None"
+      },
+      "origin": "ToneSnap original heuristic starting point",
+      "version": 1
+    }
+  ]
+}

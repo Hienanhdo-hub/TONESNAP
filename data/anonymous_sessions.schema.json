@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "camera_id": {
+      "type": "string"
+    },
+    "owner": {
+      "type": "boolean"
+    },
+    "lens": {
+      "type": "string"
+    },
+    "body": {
+      "enum": [
+        "all",
+        "mirrorless",
+        "compact"
+      ]
+    },
+    "profile": {
+      "type": "string"
+    },
+    "storeThumb": {
+      "type": "boolean"
+    },
+    "active_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 140
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "analysis": {
+            "$ref": "analysis.schema.json"
+          },
+          "thumbnail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 150000
+          },
+          "camera_id": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "boolean"
+          },
+          "lens": {
+            "type": "string"
+          },
+          "body": {
+            "enum": [
+              "all",
+              "mirrorless",
+              "compact"
+            ]
+          },
+          "profile": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "analysis",
+          "thumbnail",
+          "camera_id",
+          "owner",
+          "lens",
+          "body",
+          "profile"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 12
+    }
+  },
+  "required": [
+    "schema_version",
+    "camera_id",
+    "owner",
+    "lens",
+    "body",
+    "profile",
+    "storeThumb",
+    "active_id",
+    "history"
+  ],
+  "additionalProperties": false
+}

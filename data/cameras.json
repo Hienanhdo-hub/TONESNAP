@@ -1,0 +1,764 @@
+{
+  "schema_version": 1,
+  "cameras": [
+    {
+      "id": "fuji-xs10",
+      "brand": "Fujifilm",
+      "model": "X-S10",
+      "aliases": [
+        "xs10",
+        "x s10",
+        "fuji xs10"
+      ],
+      "type": "mirrorless",
+      "kind": "Mirrorless · APS-C",
+      "sensor": "26.1 MP · APS-C X-Trans CMOS 4",
+      "processor": "X-Processor 4",
+      "mount": "Fujifilm X",
+      "color_system": "film_simulation",
+      "color_label": "Film Simulation",
+      "settings": {
+        "film": {
+          "label": "Film Simulation",
+          "type": "enum",
+          "values": [
+            "PROVIA / Standard",
+            "ASTIA / Soft",
+            "CLASSIC CHROME",
+            "CLASSIC Neg.",
+            "ETERNA / Cinema",
+            "Velvia / Vivid",
+            "PRO Neg. Std",
+            "ACROS"
+          ],
+          "note": ""
+        },
+        "wb": {
+          "label": "White Balance",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "Daylight",
+            "Shade",
+            "Incandescent",
+            "Color Temperature"
+          ],
+          "note": ""
+        },
+        "kelvin": {
+          "label": "Color Temperature (K)",
+          "type": "number",
+          "min": 2500,
+          "max": 10000,
+          "step": 10,
+          "note": ""
+        },
+        "wb_r": {
+          "label": "WB Shift · R",
+          "type": "number",
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "note": "Giới hạn an toàn của MVP, không phải toàn bộ dải của máy."
+        },
+        "wb_b": {
+          "label": "WB Shift · B",
+          "type": "number",
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "note": "Giới hạn an toàn của MVP, không phải toàn bộ dải của máy."
+        },
+        "highlight": {
+          "label": "Tone Curve · Highlight",
+          "type": "number",
+          "min": -2,
+          "max": 4,
+          "step": 1,
+          "note": ""
+        },
+        "shadow": {
+          "label": "Tone Curve · Shadow",
+          "type": "number",
+          "min": -2,
+          "max": 4,
+          "step": 1,
+          "note": ""
+        },
+        "color": {
+          "label": "Color",
+          "type": "number",
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "note": "Không chỉnh màu khi ACROS."
+        },
+        "sharpness": {
+          "label": "Sharpness",
+          "type": "number",
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "note": ""
+        },
+        "nr": {
+          "label": "High ISO NR",
+          "type": "number",
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "note": ""
+        },
+        "clarity": {
+          "label": "Clarity",
+          "type": "number",
+          "min": -5,
+          "max": 5,
+          "step": 1,
+          "note": ""
+        },
+        "grain_strength": {
+          "label": "Grain Effect · Roughness",
+          "type": "enum",
+          "values": [
+            "Off",
+            "Weak",
+            "Strong"
+          ],
+          "note": ""
+        },
+        "grain_size": {
+          "label": "Grain Effect · Size",
+          "type": "enum",
+          "values": [
+            "Small",
+            "Large"
+          ],
+          "note": ""
+        },
+        "color_chrome": {
+          "label": "Color Chrome Effect",
+          "type": "enum",
+          "values": [
+            "Off",
+            "Weak",
+            "Strong"
+          ],
+          "note": ""
+        },
+        "color_chrome_blue": {
+          "label": "Color Chrome FX Blue",
+          "type": "enum",
+          "values": [
+            "Off",
+            "Weak",
+            "Strong"
+          ],
+          "note": ""
+        },
+        "dr": {
+          "label": "Dynamic Range",
+          "type": "enum",
+          "values": [
+            "DR100",
+            "DR200",
+            "DR400"
+          ],
+          "note": "DR200: ISO từ 320; DR400: ISO từ 640."
+        },
+        "d_range_priority": {
+          "label": "D Range Priority",
+          "type": "enum",
+          "values": [
+            "Off"
+          ],
+          "note": "Để giữ được Tone Curve và DR tùy chỉnh."
+        },
+        "exposure": {
+          "label": "Exposure compensation",
+          "type": "enum",
+          "values": [
+            -0.7,
+            -0.3,
+            0,
+            0.3,
+            0.7
+          ],
+          "note": "Giá trị hiển thị làm tròn 1/3 EV; dùng khi đo sáng tự động."
+        }
+      },
+      "lens_options": [
+        "Chưa chọn",
+        "XF 18–55mm f/2.8–4",
+        "XC 15–45mm f/3.5–5.6",
+        "XF 23mm f/2",
+        "XF / XC 35mm f/2",
+        "XF 50mm f/2",
+        "Ống X-mount khác"
+      ],
+      "recommend_lens": "XF 18–55mm f/2.8–4 (đa dụng); XF 35mm f/2 (chân dung)",
+      "features": [
+        "Film Simulation trực tiếp JPEG",
+        "Tone Curve H/S độc lập",
+        "WB Shift R/B",
+        "Grain",
+        "IBIS"
+      ],
+      "strength": "Nhiều điều khiển JPEG theo từng vùng sáng/tối; chống rung thân máy hỗ trợ chụp cầm tay.",
+      "menu": "MENU/OK → Image Quality Setting (H); chọn Film Simulation, White Balance, Tone Curve và các mục còn lại. M/A/P/S cho điều khiển chủ động; Exposure Compensation dùng A/P/S.",
+      "sources": [
+        "https://fujifilm-dsc.com/en/manual/x-s10/menu_shooting/image_quality_setting/index.html",
+        "https://www.fujifilm-x.com/en-sg/products/cameras/x-s10/"
+      ]
+    },
+    {
+      "id": "fuji-xt30ii",
+      "brand": "Fujifilm",
+      "model": "X-T30 II",
+      "aliases": [
+        "xt30ii",
+        "x t30 2",
+        "xt30 2",
+        "x-t30ii",
+        "x-t30 2"
+      ],
+      "type": "mirrorless",
+      "kind": "Mirrorless · APS-C",
+      "sensor": "26.1 MP · APS-C X-Trans CMOS 4",
+      "processor": "X-Processor 4",
+      "mount": "Fujifilm X",
+      "color_system": "film_simulation",
+      "color_label": "Film Simulation",
+      "settings": {
+        "film": {
+          "label": "Film Simulation",
+          "type": "enum",
+          "values": [
+            "PROVIA / Standard",
+            "ASTIA / Soft",
+            "CLASSIC CHROME",
+            "CLASSIC Neg.",
+            "ETERNA / Cinema",
+            "Velvia / Vivid",
+            "PRO Neg. Std",
+            "ACROS"
+          ],
+          "note": ""
+        },
+        "wb": {
+          "label": "White Balance",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "Daylight",
+            "Shade",
+            "Incandescent",
+            "Color Temperature"
+          ],
+          "note": ""
+        },
+        "kelvin": {
+          "label": "Color Temperature (K)",
+          "type": "number",
+          "min": 2500,
+          "max": 10000,
+          "step": 10,
+          "note": ""
+        },
+        "wb_r": {
+          "label": "WB Shift · R",
+          "type": "number",
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "note": "Giới hạn an toàn của MVP, không phải toàn bộ dải của máy."
+        },
+        "wb_b": {
+          "label": "WB Shift · B",
+          "type": "number",
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "note": "Giới hạn an toàn của MVP, không phải toàn bộ dải của máy."
+        },
+        "highlight": {
+          "label": "Tone Curve · Highlight",
+          "type": "number",
+          "min": -2,
+          "max": 4,
+          "step": 1,
+          "note": ""
+        },
+        "shadow": {
+          "label": "Tone Curve · Shadow",
+          "type": "number",
+          "min": -2,
+          "max": 4,
+          "step": 1,
+          "note": ""
+        },
+        "color": {
+          "label": "Color",
+          "type": "number",
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "note": "Không chỉnh màu khi ACROS."
+        },
+        "sharpness": {
+          "label": "Sharpness",
+          "type": "number",
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "note": ""
+        },
+        "nr": {
+          "label": "High ISO NR",
+          "type": "number",
+          "min": -4,
+          "max": 4,
+          "step": 1,
+          "note": ""
+        },
+        "clarity": {
+          "label": "Clarity",
+          "type": "number",
+          "min": -5,
+          "max": 5,
+          "step": 1,
+          "note": ""
+        },
+        "grain_strength": {
+          "label": "Grain Effect · Roughness",
+          "type": "enum",
+          "values": [
+            "Off",
+            "Weak",
+            "Strong"
+          ],
+          "note": ""
+        },
+        "grain_size": {
+          "label": "Grain Effect · Size",
+          "type": "enum",
+          "values": [
+            "Small",
+            "Large"
+          ],
+          "note": ""
+        },
+        "color_chrome": {
+          "label": "Color Chrome Effect",
+          "type": "enum",
+          "values": [
+            "Off",
+            "Weak",
+            "Strong"
+          ],
+          "note": ""
+        },
+        "color_chrome_blue": {
+          "label": "Color Chrome FX Blue",
+          "type": "enum",
+          "values": [
+            "Off",
+            "Weak",
+            "Strong"
+          ],
+          "note": ""
+        },
+        "dr": {
+          "label": "Dynamic Range",
+          "type": "enum",
+          "values": [
+            "DR100",
+            "DR200",
+            "DR400"
+          ],
+          "note": "DR200: ISO từ 320; DR400: ISO từ 640."
+        },
+        "d_range_priority": {
+          "label": "D Range Priority",
+          "type": "enum",
+          "values": [
+            "Off"
+          ],
+          "note": "Để giữ được Tone Curve và DR tùy chỉnh."
+        },
+        "exposure": {
+          "label": "Exposure compensation",
+          "type": "enum",
+          "values": [
+            -0.7,
+            -0.3,
+            0,
+            0.3,
+            0.7
+          ],
+          "note": "Giá trị hiển thị làm tròn 1/3 EV; dùng khi đo sáng tự động."
+        }
+      },
+      "lens_options": [
+        "Chưa chọn",
+        "XF 18–55mm f/2.8–4",
+        "XC 15–45mm f/3.5–5.6",
+        "XF 23mm f/2",
+        "XF / XC 35mm f/2",
+        "XF 50mm f/2",
+        "Ống X-mount khác"
+      ],
+      "recommend_lens": "XC 15–45mm f/3.5–5.6 (gọn); XF 23mm f/2 (đường phố)",
+      "features": [
+        "Film Simulation trực tiếp JPEG",
+        "Tone Curve H/S độc lập",
+        "WB Shift R/B",
+        "Grain",
+        "Kính ngắm + thân nhỏ"
+      ],
+      "strength": "Hệ màu tương tự X-S10 và thân nhỏ; lựa chọn mạnh cho JPEG film/travel.",
+      "menu": "MENU/OK → Image Quality Setting (H). Tắt AUTO lever; chọn Film Simulation, White Balance, Tone Curve. Lưu cấu hình trong EDIT/SAVE CUSTOM SETTING (C1–C7).",
+      "sources": [
+        "https://fujifilm-dsc.com/en/manual/x-t30-2/menu_shooting/image_quality_setting/",
+        "https://www.fujifilm-x.com/en-us/products/cameras/x-t30-ii/"
+      ]
+    },
+    {
+      "id": "sony-zve10",
+      "brand": "Sony",
+      "model": "ZV-E10",
+      "aliases": [
+        "zve10",
+        "zv e10",
+        "zv-e10 i",
+        "zve10 mark i"
+      ],
+      "type": "mirrorless",
+      "kind": "Mirrorless · APS-C",
+      "sensor": "24.2 MP · APS-C Exmor CMOS",
+      "processor": "BIONZ X",
+      "mount": "Sony E",
+      "color_system": "creative_style",
+      "color_label": "Creative Style",
+      "settings": {
+        "style": {
+          "label": "Creative Style",
+          "type": "enum",
+          "values": [
+            "Standard",
+            "Portrait",
+            "Vivid",
+            "Landscape",
+            "Sunset",
+            "Black & White",
+            "Sepia"
+          ],
+          "note": ""
+        },
+        "pp": {
+          "label": "Picture Profile",
+          "type": "enum",
+          "values": [
+            "Off"
+          ],
+          "note": "Creative Style bị cố định nếu PP khác Off."
+        },
+        "effect": {
+          "label": "Picture Effect",
+          "type": "enum",
+          "values": [
+            "Off"
+          ],
+          "note": ""
+        },
+        "wb": {
+          "label": "White Balance",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "Daylight",
+            "Shade",
+            "Cloudy",
+            "Incandescent",
+            "C.Temp./Filter"
+          ],
+          "note": ""
+        },
+        "kelvin": {
+          "label": "C.Temp. (K)",
+          "type": "number",
+          "min": 2500,
+          "max": 9900,
+          "step": 100,
+          "note": "MVP chỉ sinh mức bảo thủ hợp lệ."
+        },
+        "wb_ab": {
+          "label": "WB Shift · A/B",
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "step": 1,
+          "note": "Giới hạn an toàn của MVP, 1 nấc trên lưới cân bằng trắng."
+        },
+        "wb_gm": {
+          "label": "WB Shift · G/M",
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "step": 1,
+          "note": "Giới hạn an toàn của MVP, 1 nấc trên lưới cân bằng trắng."
+        },
+        "contrast": {
+          "label": "Contrast",
+          "type": "number",
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "note": ""
+        },
+        "saturation": {
+          "label": "Saturation",
+          "type": "number",
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "note": "Không áp dụng với Black & White hoặc Sepia."
+        },
+        "sharpness": {
+          "label": "Sharpness",
+          "type": "number",
+          "min": -3,
+          "max": 3,
+          "step": 1,
+          "note": ""
+        },
+        "exposure": {
+          "label": "Exposure compensation",
+          "type": "enum",
+          "values": [
+            -0.7,
+            -0.3,
+            0,
+            0.3,
+            0.7
+          ],
+          "note": "Giá trị hiển thị làm tròn 1/3 EV; dùng khi đo sáng tự động."
+        }
+      },
+      "lens_options": [
+        "Chưa chọn",
+        "E PZ 16–50mm f/3.5–5.6 OSS",
+        "E 35mm f/1.8 OSS",
+        "E 50mm f/1.8 OSS",
+        "Ống E-mount khác"
+      ],
+      "recommend_lens": "E PZ 16–50mm OSS (tổng quát); E 35mm f/1.8 OSS (chân dung/thiếu sáng)",
+      "features": [
+        "Creative Style (đời ZV-E10 gốc)",
+        "Contrast/Saturation/Sharpness",
+        "WB Fine Adjustment",
+        "Picture Profile PP1–PP10"
+      ],
+      "strength": "JPEG điều khiển được độ bão hòa, tương phản và WB; có Picture Profile cho video, nhưng bản công thức ảnh dùng PP Off.",
+      "menu": "MENU → Camera Settings1 → Creative Style. Chọn style, sang phải để chỉnh Contrast/Saturation/Sharpness. Camera Settings1 → White Balance → sang phải để chỉnh màu. Picture Profile và Picture Effect phải Off.",
+      "sources": [
+        "https://helpguide.sony.net/ilc/2070/v1/en/contents/TP0001140462.html",
+        "https://helpguide.sony.net/ilc/2070/v1/en/contents/TP0001140459.html",
+        "https://helpguide.sony.net/ilc/2070/v1/en/contents/TP0001211745.html",
+        "https://www.sony.com/electronics/support/e-mount-body-zv-e10-series/zv-e10/specifications"
+      ]
+    },
+    {
+      "id": "canon-g7xii",
+      "brand": "Canon",
+      "model": "PowerShot G7 X Mark II",
+      "aliases": [
+        "g7x mark ii",
+        "g7x ii",
+        "g7x2",
+        "g7 x mark 2",
+        "g7x m2",
+        "g7x mkii"
+      ],
+      "type": "compact",
+      "kind": "Compact · 1 inch",
+      "sensor": "20.1 MP · 1.0-type CMOS",
+      "processor": "DIGIC 7",
+      "mount": "Ống kính liền",
+      "color_system": "picture_style",
+      "color_label": "Picture Style",
+      "settings": {
+        "style": {
+          "label": "Picture Style",
+          "type": "enum",
+          "values": [
+            "Standard",
+            "Portrait",
+            "Landscape",
+            "Fine Detail",
+            "Neutral",
+            "Faithful",
+            "Monochrome"
+          ],
+          "note": ""
+        },
+        "wb": {
+          "label": "White Balance",
+          "type": "enum",
+          "values": [
+            "Auto",
+            "Daylight",
+            "Shade",
+            "Cloudy",
+            "Tungsten",
+            "Color temp."
+          ],
+          "note": ""
+        },
+        "kelvin": {
+          "label": "Color temperature (K)",
+          "type": "number",
+          "min": 2500,
+          "max": 10000,
+          "step": 100,
+          "note": ""
+        },
+        "wb_ab": {
+          "label": "WB Correction · A/B",
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "step": 1,
+          "note": "Giới hạn an toàn của MVP, 1 nấc trên lưới cân bằng trắng."
+        },
+        "wb_gm": {
+          "label": "WB Correction · G/M",
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "step": 1,
+          "note": "Giới hạn an toàn của MVP, 1 nấc trên lưới cân bằng trắng."
+        },
+        "contrast": {
+          "label": "Contrast",
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "step": 1,
+          "note": "Giới hạn bảo thủ được MVP dùng."
+        },
+        "saturation": {
+          "label": "Saturation",
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "step": 1,
+          "note": "Không áp dụng với Monochrome."
+        },
+        "color_tone": {
+          "label": "Color tone",
+          "type": "number",
+          "min": -2,
+          "max": 2,
+          "step": 1,
+          "note": "Âm ngả đỏ, dương ngả vàng trên màu da; không áp dụng Monochrome."
+        },
+        "sharp_strength": {
+          "label": "Sharpness · Strength",
+          "type": "number",
+          "min": 0,
+          "max": 7,
+          "step": 1,
+          "note": ""
+        },
+        "sharp_fineness": {
+          "label": "Sharpness · Fineness",
+          "type": "enum",
+          "values": [
+            "Default"
+          ],
+          "note": ""
+        },
+        "sharp_threshold": {
+          "label": "Sharpness · Threshold",
+          "type": "enum",
+          "values": [
+            "Default"
+          ],
+          "note": ""
+        },
+        "filter_effect": {
+          "label": "Filter effect",
+          "type": "enum",
+          "values": [
+            "None",
+            "Yellow",
+            "Orange",
+            "Red",
+            "Green"
+          ],
+          "note": ""
+        },
+        "toning_effect": {
+          "label": "Toning effect",
+          "type": "enum",
+          "values": [
+            "None",
+            "Sepia",
+            "Blue",
+            "Purple",
+            "Green"
+          ],
+          "note": ""
+        },
+        "htp": {
+          "label": "Highlight Tone Priority",
+          "type": "enum",
+          "values": [
+            "Off",
+            "D+"
+          ],
+          "note": "D+ làm giới hạn ISO; cần chọn ISO từ 400 để bảo thủ."
+        },
+        "alo": {
+          "label": "Auto Lighting Optimizer",
+          "type": "enum",
+          "values": [
+            "Disable",
+            "Low"
+          ],
+          "note": "D+ yêu cầu Disable."
+        },
+        "exposure": {
+          "label": "Exposure compensation",
+          "type": "enum",
+          "values": [
+            -0.7,
+            -0.3,
+            0,
+            0.3,
+            0.7
+          ],
+          "note": "Giá trị hiển thị làm tròn 1/3 EV; dùng khi đo sáng tự động."
+        }
+      },
+      "lens_options": [
+        "Ống liền 24–100mm quy đổi · f/1.8–2.8"
+      ],
+      "recommend_lens": "Ống liền 24–100mm quy đổi, f/1.8–2.8; không cần mua lens rời.",
+      "features": [
+        "Picture Style (Mark II)",
+        "WB Correction A/B/M/G",
+        "Highlight Tone Priority",
+        "Ống kính liền sáng"
+      ],
+      "strength": "Gọn, có zoom sáng và chỉnh Picture Style ngay khi chụp; không có Film Simulation hay Grain JPEG độc lập như Fuji.",
+      "menu": "Chọn P/Av/Tv/M. SET → Picture Style → RING FUNC. để chỉnh từng tham số. WB Correction nằm trong menu chụp trang 6. Exposure Compensation dùng ở P/Av/Tv.",
+      "sources": [
+        "https://gdlp01.c-wss.com/gds/8/0300022708/02/psg7x-mk2-cu1-en.pdf#page=84",
+        "https://support.usa.canon.com/kb/index?id=ART165595&page=content",
+        "https://www.cla.canon.com/en/p/powershot-g7-x-mark-ii"
+      ]
+    }
+  ]
+}

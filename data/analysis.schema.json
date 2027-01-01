@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "method": {
+      "enum": [
+        "local-pixel-v1",
+        "vision-v1"
+      ]
+    },
+    "sampled_pixels": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "mean": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "saturation": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "contrast": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "p10": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "p50": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "p90": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "shadows": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "highlights": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "neutral_fraction": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "warmth": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "tint": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "white_balance_evidence": {
+      "enum": [
+        "low-saturation-pixels",
+        "palette-only"
+      ]
+    },
+    "palette": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "hex": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "share": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "hex",
+          "share",
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 5
+    },
+    "histogram": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 32,
+      "maxItems": 32
+    },
+    "profile_id": {
+      "enum": [
+        "warm-film",
+        "moody",
+        "airy",
+        "classic",
+        "vivid",
+        "mono"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "method",
+    "sampled_pixels",
+    "width",
+    "height",
+    "mean",
+    "saturation",
+    "contrast",
+    "p10",
+    "p50",
+    "p90",
+    "shadows",
+    "highlights",
+    "neutral_fraction",
+    "warmth",
+    "tint",
+    "white_balance_evidence",
+    "palette",
+    "histogram",
+    "profile_id"
+  ],
+  "additionalProperties": false
+}

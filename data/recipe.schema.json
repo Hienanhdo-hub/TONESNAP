@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "recipe_id": {
+      "type": "string"
+    },
+    "camera_id": {
+      "type": "string"
+    },
+    "profile_id": {
+      "enum": [
+        "warm-film",
+        "moody",
+        "airy",
+        "classic",
+        "vivid",
+        "mono"
+      ]
+    },
+    "method": {
+      "const": "bounded-heuristic-v1"
+    },
+    "lens": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number"
+        ]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence_label": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "recipe_id",
+    "camera_id",
+    "profile_id",
+    "method",
+    "lens",
+    "settings",
+    "notes",
+    "confidence_label",
+    "sources"
+  ],
+  "additionalProperties": false
+}
