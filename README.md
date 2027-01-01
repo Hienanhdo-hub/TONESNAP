@@ -56,3 +56,6 @@ Xem docs/TESTING.md ghi rõ kiểm thử thật sự đã chạy.
 ToneSnap now includes local JPEG EXIF reading, a reference-evidence section and a separate target shoot questionnaire. Change lighting, flash, lens aperture, focal length, blur, subject motion and reference editing status; the resulting in-camera recipe and shooting plan react within model limits. Switch VI/EN at the top. Six illustrative reference studies use original palette swatches rather than third-party photos.
 
 See [capture context documentation](docs/CAPTURE_CONTEXT.md), [context schema](data/capture-context.schema.json), and run `node tests/context.cjs`.
+
+## V0.4: Color Workbench redesign
+Original editorial photo workspace, dark/light themes, quick step navigation, collapsible capture context, keyboard-accessible recipe/shooting inspector, and visual mood previews (not camera output). VI/EN, 18 camera models, 180 model-specific presets, EXIF/context and local history remain available. See [design and OSS review](docs/DESIGN.md).
